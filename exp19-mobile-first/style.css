@@ -1,0 +1,238 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+
+  font-family: Arial, sans-serif;
+
+  background: #f4f7fb;
+
+  color: #222;
+}
+
+/* MOBILE FIRST */
+
+.header {
+
+  background: #2563eb;
+
+  color: white;
+
+  padding: 15px;
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  position: relative;
+}
+
+.header h1 {
+
+  font-size: 20px;
+}
+
+.menu-btn {
+
+  background: white;
+
+  color: #2563eb;
+
+  border: none;
+
+  padding: 8px 12px;
+
+  border-radius: 6px;
+
+  cursor: pointer;
+}
+
+nav {
+
+  display: none;
+
+  position: absolute;
+
+  top: 60px;
+
+  right: 10px;
+
+  background: white;
+
+  border-radius: 8px;
+
+  overflow: hidden;
+
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+nav a {
+
+  display: block;
+
+  padding: 12px 20px;
+
+  text-decoration: none;
+
+  color: #222;
+}
+
+nav a:hover {
+
+  background: #f1f5f9;
+}
+
+.hero {
+
+  padding: 40px 20px;
+
+  text-align: center;
+
+  background: white;
+}
+
+.hero h2 {
+
+  font-size: 28px;
+
+  margin-bottom: 15px;
+}
+
+.hero p {
+
+  margin-bottom: 20px;
+
+  color: #555;
+}
+
+.hero button {
+
+  padding: 12px 20px;
+
+  background: #2563eb;
+
+  color: white;
+
+  border: none;
+
+  border-radius: 6px;
+
+  cursor: pointer;
+}
+
+.cards {
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 20px;
+
+  padding: 20px;
+}
+
+.card {
+
+  background: white;
+
+  padding: 20px;
+
+  border-radius: 12px;
+
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.gallery {
+
+  display: grid;
+
+  grid-template-columns: 1fr;
+
+  gap: 10px;
+
+  padding: 20px;
+}
+
+.gallery img {
+
+  width: 100%;
+
+  border-radius: 10px;
+}
+
+.footer {
+
+  text-align: center;
+
+  padding: 20px;
+
+  background: #111827;
+
+  color: white;
+}
+
+/* TABLET */
+
+@media (min-width: 768px) {
+
+  .cards {
+
+    flex-direction: row;
+  }
+
+  .gallery {
+
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* DESKTOP */
+
+@media (min-width: 1024px) {
+
+  .menu-btn {
+
+    display: none;
+  }
+
+  nav {
+
+    display: flex !important;
+
+    position: static;
+
+    background: transparent;
+
+    box-shadow: none;
+  }
+
+  nav a {
+
+    color: white;
+  }
+
+  nav a:hover {
+
+    background: rgba(255,255,255,0.2);
+  }
+
+  .hero {
+
+    padding: 80px 20px;
+  }
+
+  .hero h2 {
+
+    font-size: 42px;
+  }
+
+  .gallery {
+
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>jQuery Demo</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 900px; margin: 50px auto; padding: 20px; }
+        .section { margin: 30px 0; padding: 20px; border: 1px solid #ddd; border-radius: 5px; }
+        button { padding: 10px 20px; margin: 5px; background: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        .box { padding: 20px; margin: 10px 0; background: #f8f9fa; border: 2px solid #007bff; border-radius: 4px; }
+        .highlight { background: yellow; font-weight: bold; }
+        input { padding: 8px; margin: 5px; width: 200px; }
+        ul { list-style: none; padding: 0; }
+        li { padding: 10px; margin: 5px 0; background: #e9ecef; border-radius: 4px; }
+    </style>
+</head>
+<body>
+    <h1>jQuery DOM Manipulation & UI Demo</h1>
+
+    <div class="section">
+        <h2>Element Selection & Manipulation</h2>
+        <button id="changeText">Change Text</button>
+        <button id="changeColor">Change Color</button>
+        <button id="toggleClass">Toggle Highlight</button>
+        <div class="box" id="demoBox">This is a demo box!</div>
+    </div>
+
+    <div class="section">
+        <h2>Show/Hide & Animation</h2>
+        <button id="hideBtn">Hide</button>
+        <button id="showBtn">Show</button>
+        <button id="fadeToggle">Fade Toggle</button>
+        <button id="slideToggle">Slide Toggle</button>
+        <div class="box" id="animBox">Watch me animate!</div>
+    </div>
+
+    <div class="section">
+        <h2>Dynamic Content</h2>
+        <input type="text" id="newItem" placeholder="Enter item name">
+        <button id="addItem">Add Item</button>
+        <button id="clearAll">Clear All</button>
+        <ul id="itemList"></ul>
+    </div>
+
+    <div class="section">
+        <h2>Event Handling</h2>
+        <button id="clickCounter">Click Me!</button>
+        <input type="text" id="liveSearch" placeholder="Type to search...">
+        <p id="clickCount">Clicks: 0</p>
+        <p id="searchResult"></p>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            
+            // Element manipulation
+            $('#changeText').click(function() {
+                $('#demoBox').text('Text has been changed with jQuery!');
+            });
+
+            $('#changeColor').click(function() {
+                $('#demoBox').css('background-color', '#' + Math.floor(Math.random()*16777215).toString(16));
+            });
+
+            $('#toggleClass').click(function() {
+                $('#demoBox').toggleClass('highlight');
+            });
+
+            // Show/Hide & Animations
+            $('#hideBtn').click(function() {
+                $('#animBox').hide();
+            });
+
+            $('#showBtn').click(function() {
+                $('#animBox').show();
+            });
+
+            $('#fadeToggle').click(function() {
+                $('#animBox').fadeToggle(1000);
+            });
+
+            $('#slideToggle').click(function() {
+                $('#animBox').slideToggle(500);
+            });
+
+            // Dynamic content
+            $('#addItem').click(function() {
+                const itemText = $('#newItem').val();
+                if (itemText) {
+                    const newLi = $('<li></li>')
+                        .text(itemText)
+                        .append(' <button class="removeBtn">Remove</button>')
+                        .hide()
+                        .fadeIn(500);
+                    $('#itemList').append(newLi);
+                    $('#newItem').val('');
+                }
+            });
+
+            // Event delegation for dynamically added elements
+            $('#itemList').on('click', '.removeBtn', function() {
+                $(this).parent().fadeOut(300, function() {
+                    $(this).remove();
+                });
+            });
+
+            $('#clearAll').click(function() {
+                $('#itemList').fadeOut(300, function() {
+                    $(this).empty().show();
+                });
+            });
+
+            // Event handling
+            let clickCount = 0;
+            $('#clickCounter').click(function() {
+                clickCount++;
+                $('#clickCount').text('Clicks: ' + clickCount);
+                $(this).animate({
+                    fontSize: '20px'
+                }, 100).animate({
+                    fontSize: '16px'
+                }, 100);
+            });
+
+            // Live search
+            $('#liveSearch').on('input', function() {
+                const searchText = $(this).val();
+                if (searchText) {
+                    $('#searchResult').html(`Searching for: <strong>${searchText}</strong>`);
+                } else {
+                    $('#searchResult').text('');
+                }
+            });
+
+            // Chaining example
+            $('.box').hover(
+                function() {
+                    $(this).css('border-color', '#28a745');
+                },
+                function() {
+                    $(this).css('border-color', '#007bff');
+                }
+            );
+        });
+    </script>
+</body>
+</html>

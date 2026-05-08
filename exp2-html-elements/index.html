@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exp 2 – HTML Elements</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: #f5f5f5; color: #333; }
+    header { background: #2c3e50; color: white; padding: 20px 40px; }
+    nav { background: #34495e; padding: 10px 40px; }
+    nav a { color: #ecf0f1; margin-right: 20px; text-decoration: none; }
+    nav a:hover { text-decoration: underline; }
+    main { padding: 30px 40px; }
+    section { background: white; border-radius: 8px; padding: 20px; margin-bottom: 30px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+    h2 { color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 8px; }
+    /* Form */
+    form label { display: block; margin-top: 12px; font-weight: bold; }
+    form input, form select, form textarea { width: 100%; padding: 8px; margin-top: 4px; border: 1px solid #ccc; border-radius: 4px; }
+    form button { margin-top: 15px; padding: 10px 25px; background: #3498db; color: white; border: none; border-radius: 4px; cursor: pointer; }
+    form button:hover { background: #2980b9; }
+    /* Table */
+    table { width: 100%; border-collapse: collapse; }
+    th { background: #3498db; color: white; padding: 10px; }
+    td { padding: 10px; border: 1px solid #ddd; }
+    tr:nth-child(even) { background: #f9f9f9; }
+    /* Media */
+    figure { margin: 0; }
+    figcaption { text-align: center; color: #666; font-size: 0.9em; margin-top: 5px; }
+    audio, video { width: 100%; margin-top: 10px; }
+    aside { background: #eaf4fb; border-left: 4px solid #3498db; padding: 15px; margin-top: 10px; border-radius: 4px; }
+    footer { background: #2c3e50; color: #ecf0f1; text-align: center; padding: 15px; }
+    details summary { cursor: pointer; font-weight: bold; color: #2980b9; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Experiment 2 – HTML Elements Demo</h1>
+  <p>Forms, Tables, Media &amp; Semantic Tags</p>
+</header>
+
+<nav>
+  <a href="#forms">Forms</a>
+  <a href="#tables">Tables</a>
+  <a href="#media">Media</a>
+  <a href="#semantic">Semantic</a>
+</nav>
+
+<main>
+
+  <!-- FORMS -->
+  <section id="forms">
+    <h2>📋 Forms</h2>
+    <form onsubmit="handleSubmit(event)">
+      <label for="name">Full Name:</label>
+      <input type="text" id="name" placeholder="Enter your name" required />
+
+      <label for="email">Email:</label>
+      <input type="email" id="email" placeholder="you@example.com" required />
+
+      <label for="dob">Date of Birth:</label>
+      <input type="date" id="dob" />
+
+      <label for="gender">Gender:</label>
+      <select id="gender">
+        <option value="">-- Select --</option>
+        <option>Male</option>
+        <option>Female</option>
+        <option>Other</option>
+      </select>
+
+      <label>Interests:</label>
+      <input type="checkbox" id="c1" /> <label for="c1" style="display:inline">Web Dev</label>
+      <input type="checkbox" id="c2" /> <label for="c2" style="display:inline">AI/ML</label>
+      <input type="checkbox" id="c3" /> <label for="c3" style="display:inline">Cybersecurity</label>
+
+      <label for="message">Message:</label>
+      <textarea id="message" rows="4" placeholder="Write something..."></textarea>
+
+      <label>
+        <input type="range" id="rating" min="1" max="10" oninput="document.getElementById('rval').textContent=this.value" />
+        Rating: <span id="rval">5</span>/10
+      </label>
+
+      <button type="submit">Submit</button>
+    </form>
+    <p id="formMsg" style="color:green;font-weight:bold;margin-top:10px;"></p>
+  </section>
+
+  <!-- TABLES -->
+  <section id="tables">
+    <h2>📊 Tables</h2>
+    <table>
+      <thead>
+        <tr><th>ID</th><th>Student</th><th>Subject</th><th>Marks</th><th>Grade</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>101</td><td>Alice</td><td>Web Technology</td><td>92</td><td>A</td></tr>
+        <tr><td>102</td><td>Bob</td><td>Web Technology</td><td>78</td><td>B</td></tr>
+        <tr><td>103</td><td>Carol</td><td>Web Technology</td><td>85</td><td>A</td></tr>
+        <tr><td>104</td><td>Dave</td><td>Web Technology</td><td>60</td><td>C</td></tr>
+        <tr><td>105</td><td>Eve</td><td>Web Technology</td><td>95</td><td>A+</td></tr>
+      </tbody>
+      <tfoot>
+        <tr><td colspan="3"><strong>Average</strong></td><td><strong>82</strong></td><td></td></tr>
+      </tfoot>
+    </table>
+  </section>
+
+  <!-- MEDIA -->
+  <section id="media">
+    <h2>🎬 Media Elements</h2>
+
+    <h3>Image with Figure</h3>
+    <figure>
+      <img src="https://picsum.photos/seed/exp2/600/300" alt="Sample" style="width:100%;border-radius:8px;" />
+      <figcaption>Fig 1 – Sample landscape image using picsum.photos</figcaption>
+    </figure>
+
+    <h3>Audio</h3>
+    <p>Sample audio element (controls shown; no src in demo):</p>
+    <audio controls>
+      <source src="sample.mp3" type="audio/mpeg" />
+      Your browser does not support the audio element.
+    </audio>
+
+    <h3>Video</h3>
+    <video controls poster="https://picsum.photos/seed/vid/600/300" style="max-height:200px">
+      <source src="sample.mp4" type="video/mp4" />
+      Your browser does not support the video element.
+    </video>
+
+    <h3>Iframe (Embedded Map)</h3>
+    <iframe
+      src="https://www.openstreetmap.org/export/embed.html?bbox=73.8,18.5,73.9,18.6&layer=mapnik"
+      width="100%" height="250" style="border:1px solid #ccc;border-radius:8px;">
+    </iframe>
+  </section>
+
+  <!-- SEMANTIC TAGS -->
+  <section id="semantic">
+    <h2>🏷️ Semantic HTML Tags</h2>
+
+    <article>
+      <h3>Article: What is HTML5?</h3>
+      <p>HTML5 is the latest version of the HyperText Markup Language. It introduces new semantic elements like
+        <code>&lt;article&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;aside&gt;</code>,
+        <code>&lt;figure&gt;</code>, and more, enabling better document structure.</p>
+    </article>
+
+    <aside>
+      <strong>💡 Did you know?</strong> Semantic tags improve both accessibility and SEO by giving meaning to the document structure.
+    </aside>
+
+    <details>
+      <summary>More semantic tags used on this page</summary>
+      <ul>
+        <li><code>&lt;header&gt;</code> – Page header</li>
+        <li><code>&lt;nav&gt;</code> – Navigation links</li>
+        <li><code>&lt;main&gt;</code> – Main content</li>
+        <li><code>&lt;section&gt;</code> – Content sections</li>
+        <li><code>&lt;article&gt;</code> – Self-contained content</li>
+        <li><code>&lt;aside&gt;</code> – Sidebar/note</li>
+        <li><code>&lt;figure&gt;</code> + <code>&lt;figcaption&gt;</code> – Image with caption</li>
+        <li><code>&lt;footer&gt;</code> – Page footer</li>
+        <li><code>&lt;details&gt;</code> + <code>&lt;summary&gt;</code> – Accordion (this!)</li>
+      </ul>
+    </details>
+
+    <h3>Progress &amp; Meter</h3>
+    <label>Course Progress:</label>
+    <progress value="70" max="100" style="width:100%;height:20px;"></progress>
+
+    <label>Server Load:</label>
+    <meter value="0.6" low="0.3" high="0.8" optimum="0.1" style="width:100%;height:20px;"></meter>
+
+    <h3>Mark, Abbr, Time</h3>
+    <p>The word <mark>semantic</mark> means "relating to meaning". The specification
+      <abbr title="HyperText Markup Language">HTML</abbr> was updated.
+      Last revised: <time datetime="2025-01-01">January 1, 2025</time>.
+    </p>
+  </section>
+
+</main>
+
+<footer>
+  <p>&copy; 2025 Experiment 2 – HTML Elements | Semantic Web Lab</p>
+</footer>
+
+<script>
+  function handleSubmit(e) {
+    e.preventDefault();
+    const name = document.getElementById('name').value;
+    document.getElementById('formMsg').textContent = `✅ Form submitted! Hello, ${name}!`;
+  }
+</script>
+</body>
+</html>

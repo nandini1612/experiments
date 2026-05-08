@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Node.js Server</title>
+
+  <style>
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f7fb;
+      text-align: center;
+      padding: 40px;
+    }
+
+    .card {
+      width: 500px;
+      margin: auto;
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    button {
+      padding: 10px 18px;
+      border: none;
+      background: #2563eb;
+      color: white;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+
+    pre {
+      text-align: left;
+      background: #eef2ff;
+      padding: 15px;
+      border-radius: 8px;
+      margin-top: 20px;
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <div class="card">
+
+    <h1>Node.js Web Server</h1>
+
+    <p>Experiment 13 Demo</p>
+
+    <button onclick="loadUsers()">
+      Load Users API
+    </button>
+
+    <pre id="output"></pre>
+
+  </div>
+
+  <script>
+
+    async function loadUsers() {
+
+      const response = await fetch('/api/users');
+
+      const data = await response.json();
+
+      document.getElementById('output').textContent =
+        JSON.stringify(data, null, 2);
+    }
+
+  </script>
+
+</body>
+
+</html>
+
+
+
+<!-- # STEP 1 — Clone repository
+git clone https://github.com/nandini1612/experiments.git
+
+# STEP 2 — Open project folder
+cd experiments/exp13-node-server
+
+# STEP 3 — Install dependencies
+npm install
+
+# STEP 4 — Start Node.js server
+node server.js
+
+# OR
+npm start
+
+# STEP 5 — Open browser
+# http://localhost:3000
+
+# Check Node installation
+node -v
+
+# Check npm installation
+npm -v
+
+npm install express
+
+Error:
+Port already in use
+
+Change:
+
+const PORT = 3001;
+-->

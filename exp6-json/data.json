@@ -1,0 +1,8 @@
+{
+  "students": [
+    { "id": 1, "name": "Nandini Saxena", "grade": "A+", "age": 20 },
+    { "id": 2, "name": "Bob Johnson", "grade": "B", "age": 21 },
+    { "id": 3, "name": "Charlie Brown", "grade": "A", "age": 19 },
+    { "id": 4, "name": "Diana Prince", "grade": "A+", "age": 22 }
+  ]
+}

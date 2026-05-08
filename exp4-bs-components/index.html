@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exp 4 – Bootstrap Components & Grid</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" />
+  <style>
+    body { background: #f8f9fa; }
+    .section-header { background: linear-gradient(135deg,#0d6efd,#6610f2); color:white; padding:40px; text-align:center; }
+    .demo-section { background: white; border-radius:12px; padding:30px; margin:20px 0; box-shadow:0 2px 10px rgba(0,0,0,.08); }
+    .color-box { height:80px; border-radius:8px; display:flex; align-items:center; justify-content:center; color:white; font-weight:bold; }
+    pre { background:#f1f3f5; padding:12px; border-radius:8px; font-size:.85rem; }
+  </style>
+</head>
+<body>
+
+<div class="section-header">
+  <h1><i class="bi bi-grid-3x3-gap"></i> Bootstrap Components & Grid</h1>
+  <p class="lead">Experiment 4 – Complete Bootstrap 5 Demo</p>
+</div>
+
+<div class="container my-4">
+
+  <!-- ===== GRID SYSTEM ===== -->
+  <div class="demo-section">
+    <h2 class="mb-3">📐 Grid System</h2>
+
+    <h5>Equal Columns</h5>
+    <div class="row g-2 mb-3">
+      <div class="col"><div class="color-box bg-primary">col</div></div>
+      <div class="col"><div class="color-box bg-success">col</div></div>
+      <div class="col"><div class="color-box bg-danger">col</div></div>
+    </div>
+
+    <h5>Different Sizes</h5>
+    <div class="row g-2 mb-3">
+      <div class="col-md-8"><div class="color-box bg-info">col-md-8</div></div>
+      <div class="col-md-4"><div class="color-box bg-warning">col-md-4</div></div>
+    </div>
+
+    <h5>Responsive: Stack on mobile, side-by-side on desktop</h5>
+    <div class="row g-2">
+      <div class="col-12 col-sm-6 col-lg-3"><div class="color-box bg-primary">12 / sm-6 / lg-3</div></div>
+      <div class="col-12 col-sm-6 col-lg-3"><div class="color-box bg-success">12 / sm-6 / lg-3</div></div>
+      <div class="col-12 col-sm-6 col-lg-3"><div class="color-box bg-danger">12 / sm-6 / lg-3</div></div>
+      <div class="col-12 col-sm-6 col-lg-3"><div class="color-box bg-warning">12 / sm-6 / lg-3</div></div>
+    </div>
+  </div>
+
+  <!-- ===== BUTTONS ===== -->
+  <div class="demo-section">
+    <h2 class="mb-3">🔘 Buttons</h2>
+    <div class="d-flex flex-wrap gap-2">
+      <button class="btn btn-primary">Primary</button>
+      <button class="btn btn-secondary">Secondary</button>
+      <button class="btn btn-success">Success</button>
+      <button class="btn btn-danger">Danger</button>
+      <button class="btn btn-warning">Warning</button>
+      <button class="btn btn-info">Info</button>
+      <button class="btn btn-light">Light</button>
+      <button class="btn btn-dark">Dark</button>
+      <button class="btn btn-outline-primary">Outline Primary</button>
+      <button class="btn btn-outline-danger">Outline Danger</button>
+      <button class="btn btn-primary btn-lg"><i class="bi bi-download"></i> Large</button>
+      <button class="btn btn-success btn-sm">Small</button>
+      <button class="btn btn-primary" disabled>Disabled</button>
+    </div>
+  </div>
+
+  <!-- ===== ALERTS ===== -->
+  <div class="demo-section">
+    <h2 class="mb-3">⚠️ Alerts</h2>
+    <div class="alert alert-primary alert-dismissible fade show" role="alert">
+      <i class="bi bi-info-circle"></i> <strong>Primary:</strong> This is a primary alert.
+      <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+    <div class="alert alert-success"><i class="bi bi-check-circle"></i> <strong>Success:</strong> Operation completed!</div>
+    <div class="alert alert-warning"><i class="bi bi-exclamation-triangle"></i> <strong>Warning:</strong> Check your inputs.</div>
+    <div class="alert alert-danger"><i class="bi bi-x-circle"></i> <strong>Error:</strong> Something went wrong.</div>
+  </div>
+
+  <!-- ===== CARDS ===== -->
+  <div class="demo-section">
+    <h2 class="mb-3">🃏 Cards</h2>
+    <div class="row g-3">
+      <div class="col-md-4">
+        <div class="card">
+          <img src="https://picsum.photos/seed/c1/400/200" class="card-img-top" alt="...">
+          <div class="card-body">
+            <h5 class="card-title">Card with Image</h5>
+            <p class="card-text">This card has an image on top plus body text and a button.</p>
+            <a href="#" class="btn btn-primary">Go somewhere</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card text-bg-dark">
+          <div class="card-body">
+            <h5 class="card-title">Dark Card</h5>
+            <p class="card-text">Color-themed card using text-bg-dark utility.</p>
+            <a href="#" class="btn btn-outline-light">Action</a>
+          </div>
+          <div class="card-footer text-muted">Last updated 3 mins ago</div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card border-success">
+          <div class="card-header bg-success text-white">Featured</div>
+          <div class="card-body">
+            <h5 class="card-title">Special title</h5>
+            <p class="card-text">With supporting text below as a natural lead-in.</p>
+          </div>
+          <ul class="list-group list-group-flush">
+            <li class="list-group-item">Item One</li>
+            <li class="list-group-item">Item Two</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== NAVBAR ===== -->
+  <div class="demo-section">
+    <h2 class="mb-3">🔗 Navbar</h2>
+    <nav class="navbar navbar-expand-md navbar-dark bg-dark rounded">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="#"><i class="bi bi-bootstrap"></i> Brand</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nb1">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="nb1">
+          <ul class="navbar-nav me-auto">
+            <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">Features</a></li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Dropdown</a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="#">Action</a></li>
+                <li><a class="dropdown-item" href="#">Another action</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item" href="#">Something else</a></li>
+              </ul>
+            </li>
+          </ul>
+          <form class="d-flex">
+            <input class="form-control me-2" type="search" placeholder="Search">
+            <button class="btn btn-outline-success" type="submit">Search</button>
+          </form>
+        </div>
+      </div>
+    </nav>
+  </div>
+
+  <!-- ===== MODAL ===== -->
+  <div class="demo-section">
+    <h2 class="mb-3">🪟 Modal</h2>
+    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#myModal">
+      <i class="bi bi-box-arrow-up-right"></i> Open Modal
+    </button>
+    <div class="modal fade" id="myModal" tabindex="-1">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Bootstrap Modal</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <p>This is a Bootstrap 5 modal. It supports keyboard focus trapping and accessibility.</p>
+            <div class="alert alert-info">📌 Modal body content here!</div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            <button type="button" class="btn btn-primary">Save changes</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== FORMS ===== -->
+  <div class="demo-section">
+    <h2 class="mb-3">📝 Bootstrap Forms</h2>
+    <form>
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label class="form-label">First Name</label>
+          <input type="text" class="form-control" placeholder="John" />
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Last Name</label>
+          <input type="text" class="form-control" placeholder="Doe" />
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Email</label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+            <input type="email" class="form-control" placeholder="john@example.com" />
+          </div>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Role</label>
+          <select class="form-select">
+            <option>Student</option>
+            <option>Developer</option>
+            <option>Designer</option>
+          </select>
+        </div>
+        <div class="col-12">
+          <label class="form-label">Range</label>
+          <input type="range" class="form-range" />
+        </div>
+        <div class="col-12">
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" id="chk1" checked />
+            <label class="form-check-label" for="chk1">Accept terms and conditions</label>
+          </div>
+        </div>
+        <div class="col-12">
+          <button class="btn btn-primary w-100">Submit Form</button>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <!-- ===== ACCORDION ===== -->
+  <div class="demo-section">
+    <h2 class="mb-3">📂 Accordion</h2>
+    <div class="accordion" id="acc1">
+      <div class="accordion-item">
+        <h2 class="accordion-header">
+          <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#a1">What is Bootstrap?</button>
+        </h2>
+        <div id="a1" class="accordion-collapse collapse show" data-bs-parent="#acc1">
+          <div class="accordion-body">Bootstrap is the world's most popular CSS framework for building responsive websites.</div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <h2 class="accordion-header">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#a2">What is the Grid System?</button>
+        </h2>
+        <div id="a2" class="accordion-collapse collapse" data-bs-parent="#acc1">
+          <div class="accordion-body">Bootstrap's grid is based on a 12-column system using flexbox. Columns are responsive using breakpoints: xs, sm, md, lg, xl, xxl.</div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <h2 class="accordion-header">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#a3">What are Bootstrap components?</button>
+        </h2>
+        <div id="a3" class="accordion-collapse collapse" data-bs-parent="#acc1">
+          <div class="accordion-body">Bootstrap provides ready-to-use components like Navbars, Cards, Modals, Alerts, Badges, Carousels, Spinners and much more.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MISC COMPONENTS ===== -->
+  <div class="demo-section">
+    <h2 class="mb-3">🎯 Misc Components</h2>
+    <div class="row g-3">
+      <div class="col-md-4">
+        <h5>Badges</h5>
+        <h4>
+          Messages <span class="badge bg-danger">5</span>
+          Notifications <span class="badge bg-primary rounded-pill">12</span>
+        </h4>
+      </div>
+      <div class="col-md-4">
+        <h5>Progress</h5>
+        <div class="progress mb-2"><div class="progress-bar" style="width:70%">70%</div></div>
+        <div class="progress mb-2"><div class="progress-bar bg-success" style="width:45%">45%</div></div>
+        <div class="progress"><div class="progress-bar bg-warning progress-bar-striped progress-bar-animated" style="width:85%">Loading...</div></div>
+      </div>
+      <div class="col-md-4">
+        <h5>Spinners</h5>
+        <div class="spinner-border text-primary me-2"></div>
+        <div class="spinner-border text-success me-2"></div>
+        <div class="spinner-grow text-danger me-2"></div>
+        <div class="spinner-grow text-warning"></div>
+      </div>
+    </div>
+
+    <div class="row g-3 mt-2">
+      <div class="col-md-6">
+        <h5>Tabs</h5>
+        <ul class="nav nav-tabs" id="tabs1">
+          <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#t1">Tab 1</button></li>
+          <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#t2">Tab 2</button></li>
+          <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#t3">Tab 3</button></li>
+        </ul>
+        <div class="tab-content border border-top-0 p-3 rounded-bottom">
+          <div class="tab-pane fade show active" id="t1">Content for Tab 1.</div>
+          <div class="tab-pane fade" id="t2">Content for Tab 2.</div>
+          <div class="tab-pane fade" id="t3">Content for Tab 3.</div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <h5>Toast</h5>
+        <button class="btn btn-warning" onclick="showToast()">Show Toast</button>
+        <div class="toast-container position-fixed bottom-0 end-0 p-3">
+          <div id="myToast" class="toast align-items-center text-bg-success border-0">
+            <div class="d-flex">
+              <div class="toast-body">✅ Action completed successfully!</div>
+              <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer class="bg-dark text-white text-center py-3">
+  &copy; 2025 Experiment 4 – Bootstrap 5 Components & Grid
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  function showToast() {
+    const toast = new bootstrap.Toast(document.getElementById('myToast'));
+    toast.show();
+  }
+</script>
+</body>
+</html>

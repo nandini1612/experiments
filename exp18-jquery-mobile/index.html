@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>jQuery Mobile App</title>
+
+  <!-- jQuery Mobile CSS -->
+  <link
+    rel="stylesheet"
+    href="https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.css"
+  >
+
+  <!-- jQuery -->
+  <script src="https://code.jquery.com/jquery-1.11.1.min.js"></script>
+
+  <!-- jQuery Mobile -->
+  <script src="https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.js"></script>
+
+  <style>
+
+    body {
+      font-family: Arial, sans-serif;
+    }
+
+    .custom-box {
+      padding: 15px;
+      margin-top: 20px;
+      border-radius: 10px;
+      background: #f4f4f4;
+    }
+
+    .success-message {
+      margin-top: 15px;
+      color: green;
+      font-weight: bold;
+      display: none;
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <!-- HOME PAGE -->
+
+  <div
+    data-role="page"
+    id="home"
+  >
+
+    <div data-role="header">
+
+      <h1>Mobile Web App</h1>
+
+    </div>
+
+    <div
+      role="main"
+      class="ui-content"
+    >
+
+      <h2>Welcome</h2>
+
+      <p>
+        This is a jQuery Mobile application.
+      </p>
+
+      <div class="custom-box">
+
+        <a
+          href="#about"
+          class="ui-btn ui-corner-all ui-shadow ui-btn-b"
+        >
+          About Page
+        </a>
+
+        <a
+          href="#contact"
+          class="ui-btn ui-corner-all ui-shadow ui-btn-a"
+        >
+          Contact Form
+        </a>
+
+      </div>
+
+      <h3>Features</h3>
+
+      <ul
+        data-role="listview"
+        data-inset="true"
+      >
+
+        <li>Responsive Design</li>
+        <li>Mobile Navigation</li>
+        <li>Touch Friendly UI</li>
+        <li>jQuery Mobile Components</li>
+
+      </ul>
+
+    </div>
+
+    <div data-role="footer">
+
+      <h4>Experiment 18</h4>
+
+    </div>
+
+  </div>
+
+  <!-- ABOUT PAGE -->
+
+  <div
+    data-role="page"
+    id="about"
+  >
+
+    <div data-role="header">
+
+      <a
+        href="#home"
+        class="ui-btn ui-icon-back ui-btn-icon-left"
+      >
+        Back
+      </a>
+
+      <h1>About</h1>
+
+    </div>
+
+    <div
+      role="main"
+      class="ui-content"
+    >
+
+      <h2>About This App</h2>
+
+      <p>
+        This application demonstrates jQuery Mobile components and navigation.
+      </p>
+
+      <div class="custom-box">
+
+        <h3>Technologies Used</h3>
+
+        <ul>
+
+          <li>HTML5</li>
+          <li>CSS3</li>
+          <li>jQuery</li>
+          <li>jQuery Mobile</li>
+
+        </ul>
+
+      </div>
+
+    </div>
+
+    <div data-role="footer">
+
+      <h4>About Page</h4>
+
+    </div>
+
+  </div>
+
+  <!-- CONTACT PAGE -->
+
+  <div
+    data-role="page"
+    id="contact"
+  >
+
+    <div data-role="header">
+
+      <a
+        href="#home"
+        class="ui-btn ui-icon-back ui-btn-icon-left"
+      >
+        Back
+      </a>
+
+      <h1>Contact</h1>
+
+    </div>
+
+    <div
+      role="main"
+      class="ui-content"
+    >
+
+      <form id="contactForm">
+
+        <label for="name">
+          Name:
+        </label>
+
+        <input
+          type="text"
+          id="name"
+          placeholder="Enter Name"
+        >
+
+        <label for="email">
+          Email:
+        </label>
+
+        <input
+          type="email"
+          id="email"
+          placeholder="Enter Email"
+        >
+
+        <label for="message">
+          Message:
+        </label>
+
+        <textarea
+          id="message"
+          placeholder="Enter Message"
+        ></textarea>
+
+        <button
+          type="submit"
+          class="ui-btn ui-btn-b"
+        >
+          Submit
+        </button>
+
+      </form>
+
+      <div
+        class="success-message"
+        id="successMessage"
+      >
+
+        Form Submitted Successfully!
+
+      </div>
+
+    </div>
+
+    <div data-role="footer">
+
+      <h4>Contact Page</h4>
+
+    </div>
+
+  </div>
+
+  <script>
+
+    $(document).ready(function () {
+
+      $('#contactForm').submit(function (e) {
+
+        e.preventDefault();
+
+        $('#successMessage').fadeIn();
+
+        $('#contactForm')[0].reset();
+
+      });
+
+    });
+
+  </script>
+
+</body>
+
+</html>
